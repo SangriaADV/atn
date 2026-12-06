@@ -1,7 +1,23 @@
 {
- "updated": "Dec 6, 4:02 PM ET",
+ "updated": "Dec 6, 4:11 PM ET",
  "channel": "C0B1T18SH0Q",
  "posts": [
+  {
+   "ts": "1796591446.701539",
+   "date": "2026-12-06",
+   "time": "4:10 PM",
+   "tags": [
+    "Report"
+   ],
+   "title": "The Human Creativity by Contra Labs. A framework for evaluating generative AI in creative work",
+   "links": [
+    [
+     "Study",
+     "http://contralabs.com/research/human-creativity-benchmark"
+    ]
+   ],
+   "img": "img/1796591446.701539-F0CPUGN64UV.jpg"
+  },
   {
    "ts": "1796590900.671809",
    "date": "2026-12-06",
