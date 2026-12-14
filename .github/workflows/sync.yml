@@ -58,16 +58,16 @@ jobs:
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-  deploy:
+  # Upload and deploy live in separate jobs on purpose: when they share a job,
+  # deploy-pages can look for the artifact a split second too early and find
+  # nothing ("No artifacts named github-pages"). See actions/deploy-pages#451/#458.
+  package:
     needs: sync
     # publish on a push, a full resync, or any run that found new posts
     if: >-
       always() && needs.sync.result != 'failure' && needs.sync.result != 'cancelled' &&
       (github.event_name == 'push' || needs.sync.outputs.changed == 'true' || inputs.full_resync == true)
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,5 +76,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
+  deploy:
+    needs: package
+    if: always() && needs.package.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
